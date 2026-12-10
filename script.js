@@ -1,5 +1,5 @@
 const API_URL = "https://ca827f7d9ee0046037c9.free.beeceptor.com/api/users";
-const API_URL_PLACEHOLDER = "https://ca827f7d9ee0046037c9.free.beeceptor.com/api/users";
+const API_URL_PLACEHOLDER = "PASTE_YOUR_API_COLLECTION_URL_HERE";
 
 const candyForm = document.getElementById("candy-form");
 const candyList = document.getElementById("candy-list");
