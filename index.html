@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Manage candy shop inventory with a simple REST API dashboard."
+    />
+    <title>Candy Shop Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Sweet Spot home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>sweet<span class="brand-accent">spot</span></span>
+        </a>
+        <span class="topbar-label">SELLER DASHBOARD</span>
+      </header>
+
+      <main>
+        <section class="welcome">
+          <div>
+            <p class="eyebrow">YOUR LITTLE CORNER OF SWEETNESS</p>
+            <h1>Candy shop <span>inventory</span></h1>
+            <p class="welcome-copy">
+              Keep your treats stocked, tidy, and ready to make someone's day.
+            </p>
+          </div>
+          <div class="candy-art" aria-hidden="true">
+            <span class="candy candy-one">🍬</span>
+            <span class="candy candy-two">🍭</span>
+            <span class="candy candy-three">🍡</span>
+          </div>
+        </section>
+
+        <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+
+        <section class="dashboard-grid" aria-label="Candy inventory tools">
+          <section class="panel form-panel" aria-labelledby="form-title">
+            <div class="panel-heading">
+              <div class="heading-icon" aria-hidden="true">＋</div>
+              <div>
+                <h2 id="form-title">Add a sweet treat</h2>
+                <p>Fill in the details to add it to your shelves.</p>
+              </div>
+            </div>
+
+            <form id="candy-form">
+              <label for="candy-name">Candy name</label>
+              <input
+                id="candy-name"
+                name="name"
+                type="text"
+                maxlength="60"
+                placeholder="e.g. Strawberry bonbons"
+                required
+              />
+
+              <label for="candy-description">Description</label>
+              <textarea
+                id="candy-description"
+                name="description"
+                rows="3"
+                maxlength="200"
+                placeholder="A little detail about this treat..."
+              ></textarea>
+
+              <div class="form-row">
+                <div>
+                  <label for="candy-price">Price</label>
+                  <div class="input-with-prefix">
+                    <span aria-hidden="true">₹</span>
+                    <input
+                      id="candy-price"
+                      name="price"
+                      type="number"
+                      min="0.01"
+                      step="0.01"
+                      placeholder="2.50"
+                      required
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label for="candy-quantity">Quantity</label>
+                  <input
+                    id="candy-quantity"
+                    name="quantity"
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder="24"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button id="submit-button" class="button button-primary" type="submit">
+                  <span aria-hidden="true">＋</span> Add item
+                </button>
+                <button id="cancel-edit" class="button button-quiet" type="button" hidden>
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel inventory-panel" aria-labelledby="inventory-title">
+            <div class="inventory-heading">
+              <div class="panel-heading">
+                <div class="heading-icon heading-icon-pink" aria-hidden="true">♡</div>
+                <div>
+                  <h2 id="inventory-title">Your candies</h2>
+                  <p id="inventory-count">Loading your inventory...</p>
+                </div>
+              </div>
+              <button id="refresh-button" class="refresh-button" type="button" aria-label="Refresh inventory">
+                <span aria-hidden="true">↻</span>
+              </button>
+            </div>
+
+            <div id="candy-list" class="candy-list" aria-live="polite"></div>
+          </section>
+        </section>
+
+        <footer class="page-footer">
+          <span>Made with a little extra sugar <span aria-hidden="true">♡</span></span>
+          <span>Inventory is saved in this browser</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
